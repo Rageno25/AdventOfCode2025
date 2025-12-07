@@ -1,21 +1,32 @@
-pos = 50  # starting position
-zero_hits = 0
+import re
 
-with open("input.txt") as f:
+clean_list = []
+
+with open("input.txt", "r", encoding="utf-8") as f:
     for line in f:
         line = line.strip()
-        if not line:
-            continue
+        cleaned = re.sub(r"-.*$", "", line)
+        clean_list.append(cleaned)
 
-        direction = line[0]
-        amount = int(line[1:])
+tick_counter = 0
+pos = 50   # starting position
 
-        if direction == "R":
-            pos = (pos + amount) % 100
-        else:  # L
-            pos = (pos - amount) % 100
+def calc_value(move):
+    global pos, tick_counter
 
-        if pos == 0:
-            zero_hits += 1
+    direction = move[0]
+    amount = int(move[1:])
 
-print("Times dial ended on 0:", zero_hits)
+    if direction == "R":
+        pos = (pos + amount) % 100
+    else:
+        pos = (pos - amount) % 100
+
+    if pos == 0:
+        tick_counter += 1
+
+
+for move in clean_list:
+    calc_value(move)
+
+print("Output:", tick_counter)
